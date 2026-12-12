@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baharagora Delivery Partner - Live Duty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --obs: #0B111E;
+      --obs2: #131C2E;
+      --emd: #064E3B;
+      --em: #047857;
+      --eml: #10B981;
+      --emt: #ECFDF5;
+      --gold: #D97706;
+      --goldl: #FEF3C7;
+      --dng: #DC2626;
+      --dngt: #FEF2F2;
+      --bg: #F8FAFC;
+      --w: #FFFFFF;
+      --txt: #0F172A;
+      --mut: #64748B;
+      --bd: #E2E8F0;
+      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 78px; }
+    .app-shell { max-width: 520px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+    .top-header {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(180deg, var(--obs), var(--obs2));
+      color: var(--w); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .logo-box {
+      width: 50px; height: 50px; border-radius: 13px;
+      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-size: 16px; font-weight: 800; }
+    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.1); color: var(--w);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
+      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
+    .content { padding: 14px 16px; }
+
+    /* DUTY & EARNINGS BAR */
+    .duty-card {
+      background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
+      padding: 15px; box-shadow: var(--sh); margin-bottom: 16px;
+    }
+    .duty-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .rider-name { font-size: 15px; font-weight: 700; color: var(--txt); }
+    .rider-meta { font-size: 12px; color: var(--mut); margin-top: 2px; }
+    .switch-wrap { display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .status-pill.on { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .status-pill.off { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
+    .toggle-switch {
+      position: relative; width: 48px; height: 26px; display: inline-block; cursor: pointer;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s;
+    }
+    .slider::before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: var(--w); border-radius: 50%; transition: 0.2s;
+    }
+    .toggle-switch input:checked + .slider { background: var(--em); }
+    .toggle-switch input:checked + .slider::before { transform: translateX(22px); }
+
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box {
+      background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 11px 12px;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--emd); }
+    .stat-lbl { font-size: 11.5px; color: var(--mut); margin-top: 2px; font-weight: 500; }
+
+    .blocked-banner {
+      background: var(--dngt); border: 1px solid #FECACA; color: var(--dng);
+      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 16px 0 10px;
+    }
+    .sec-title { font-size: 15px; font-weight: 800; color: var(--txt); display: flex; align-items: center; gap: 7px; }
+    .count-badge {
+      background: var(--obs); color: var(--w); font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+    }
+
+    .order-card {
+      background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
+      padding: 15px; box-shadow: var(--sh); margin-bottom: 12px;
+    }
+    .order-card.active-card { border: 1.5px solid var(--eml); }
+    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
+    .ord-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--goldl); color: var(--gold);
+    }
+    .ord-badge.active { background: var(--emt); color: var(--emd); }
+    .loc-block {
+      background: var(--bg); border: 1px solid var(--bd); border-radius: 11px;
+      padding: 10px 12px; margin-bottom: 9px;
+    }
+    .loc-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--mut); letter-spacing: 0.4px; }
+    .loc-name { font-size: 14px; font-weight: 700; color: var(--txt); margin-top: 2px; }
+    .loc-sub { font-size: 12.5px; color: var(--mut); margin-top: 2px; line-height: 1.4; }
+    .items-box {
+      font-size: 12.5px; color: var(--txt); background: #F1F5F9;
+      padding: 8px 10px; border-radius: 9px; margin-bottom: 10px; line-height: 1.45;
+    }
+    .bill-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13.5px; font-weight: 700; margin-bottom: 12px; padding-top: 4px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .btn {
+      border: none; border-radius: 11px; padding: 11px 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn-call { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .btn-accept { width: 100%; background: var(--em); color: var(--w); }
+    .btn-pickup { width: 100%; background: var(--obs); color: var(--w); }
+    .btn-deliver { width: 100%; background: var(--em); color: var(--w); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .empty-box {
+      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
+      padding: 22px 16px; text-align: center; color: var(--mut); font-size: 13px;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      max-width: 520px; width: 100%; background: var(--w);
+      border-top: 1px solid var(--bd); display: grid; grid-template-columns: 1fr 1fr;
+      padding: 7px 12px; gap: 10px; z-index: 45;
+    }
+    .nav-tab {
+      text-decoration: none; color: var(--mut); border-radius: 11px;
+      padding: 8px 10px; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; font-size: 11.5px; font-weight: 700;
+    }
+    .nav-tab.active { background: var(--emt); color: var(--emd); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-inner { position: relative; max-width: 340px; width: 100%; background: var(--w); border-radius: 18px; padding: 12px; }
+    .modal-inner img { width: 100%; border-radius: 12px; display: block; }
+    .modal-close {
+      position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
+      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="logo-box" onclick="BDR.openLogoModal()" title="View Logo">
+          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+        </div>
+        <div>
+          <div class="brand-title">BG Delivery Partner</div>
+          <div class="brand-sub" id="hdrSub">Live Pickup & Delivery Duty</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="hdr-btn" onclick="BDR.toggleLang()">HI / EN</button>
+        <button class="hdr-btn danger" onclick="BDR.logout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span id="logoutTxt">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="approvalAlert" class="blocked-banner" style="display:none;"></div>
+
+      <!-- DUTY & EARNINGS CARD -->
+      <section class="duty-card">
+        <div class="duty-top">
+          <div>
+            <div class="rider-name" id="riderName">Loading Rider...</div>
+            <div class="rider-meta" id="riderMeta">Baharagora Zone</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="status-pill on" id="dutyPill">Online</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="dutyCheckbox" onchange="BDR.toggleOnline(this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="todayEarnVal">Rs. 0</div>
+            <div class="stat-lbl" id="todayEarnLbl">Today's Earnings (Rs. 20/drop)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="completedCountVal">0</div>
+            <div class="stat-lbl" id="completedCountLbl">Completed Deliveries</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MY ACTIVE DELIVERY -->
+      <div class="sec-head">
+        <div class="sec-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.3"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          <span id="secActiveTitle">My Active Delivery</span>
+        </div>
+        <span class="count-badge" id="activeCountBadge">0</span>
+      </div>
+      <div id="activeList"></div>
+
+      <!-- SECTION 1: NEW STORE PICKUP REQUESTS -->
+      <div class="sec-head">
+        <div class="sec-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="secPickupTitle">New Store Pickup Requests</span>
+        </div>
+        <span class="count-badge" id="pickupCountBadge">0</span>
+      </div>
+      <div id="pickupList"></div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="home.html" class="nav-tab active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="navHome">Live Duty</span>
+      </a>
+      <a href="history.html" class="nav-tab">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="navHistory">History & Earnings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- LOGO MODAL -->
+  <div class="modal-overlay" id="logoModal" onclick="BDR.closeLogoModal()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="BDR.closeLogoModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+    </div>
+  </div>
+
+  <script src="rider.js"></script>
+  <script>
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function isToday(ts) {
+      if (!ts) return false;
+      const d = new Date(ts);
+      const now = new Date();
+      return d.getDate() === now.getDate() &&
+             d.getMonth() === now.getMonth() &&
+             d.getFullYear() === now.getFullYear();
+    }
+
+    function renderHome() {
+      const t = BDR.t.bind(BDR);
+      document.getElementById("hdrSub").textContent = t("Live Pickup & Delivery Duty", "लाइव पिकअप और डिलीवरी ड्यूटी");
+      document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
+      document.getElementById("todayEarnLbl").textContent = t("Today's Earnings (Rs. 20/drop)", "आज की कमाई (Rs. 20/ऑर्डर)");
+      document.getElementById("completedCountLbl").textContent = t("Completed Deliveries", "कुल पूरी की गई डिलीवरी");
+      document.getElementById("secActiveTitle").textContent = t("My Active Delivery", "मेरी सक्रिय डिलीवरी");
+      document.getElementById("secPickupTitle").textContent = t("New Store Pickup Requests", "दुकान से नई पिकअप रिक्वेस्ट");
+      document.getElementById("navHome").textContent = t("Live Duty", "लाइव ड्यूटी");
+      document.getElementById("navHistory").textContent = t("History & Earnings", "हिस्ट्री और कमाई");
+
+      const r = BDR.rider;
+      if (!r) return;
+
+      document.getElementById("riderName").textContent = r.name || "Rider";
+      document.getElementById("riderMeta").textContent = `${r.vehicle || "Bike"} | ${r.area || "Baharagora"} | ${r.phone || ""}`;
+
+      const online = Boolean(r.isOnline);
+      const cb = document.getElementById("dutyCheckbox");
+      const pill = document.getElementById("dutyPill");
+      cb.checked = online;
+      pill.textContent = online ? t("Online", "ऑनलाइन") : t("Offline", "ऑफलाइन");
+      pill.className = "status-pill " + (online ? "on" : "off");
+
+      const approvalAlert = document.getElementById("approvalAlert");
+      if (r.isApproved === false) {
+        approvalAlert.style.display = "block";
+        approvalAlert.textContent = t(
+          "Your rider account is currently blocked/pending approval by Baharagora Market Admin.",
+          "आपका राइडर अकाउंट फिलहाल एडमिन द्वारा ब्लॉक या पेंडिंग है।"
+        );
+      } else {
+        approvalAlert.style.display = "none";
+      }
+
+      const myDelivered = BDR.orders.filter(o => o.riderId === r.uid && o.status === "Delivered");
+      const todayDeliveredCount = myDelivered.filter(o => isToday(o.ts)).length;
+      const todayEarnings = todayDeliveredCount * 20;
+      const totalDone = typeof r.totalDeliveries === "number" ? r.totalDeliveries : myDelivered.length;
+
+      document.getElementById("todayEarnVal").textContent = "Rs. " + todayEarnings;
+      document.getElementById("completedCountVal").textContent = totalDone;
+
+      // Section 2: Active Deliveries for current rider
+      const activeOrders = BDR.orders.filter(o =>
+        o.riderId === r.uid &&
+        o.status !== "Delivered" &&
+        o.status !== "Cancelled by Store"
+      );
+      document.getElementById("activeCountBadge").textContent = activeOrders.length;
+
+      const activeList = document.getElementById("activeList");
+      if (!activeOrders.length) {
+        activeList.innerHTML = `<div class="empty-box">${t("No active delivery right now. Accept a store pickup request below.", "अभी कोई सक्रिय डिलीवरी नहीं है। नीचे से नई पिकअप रिक्वेस्ट स्वीकार करें।")}</div>`;
+      } else {
+        activeList.innerHTML = activeOrders.map(o => {
+          const picked = o.deliveryStatus === "Picked Up from Store" || o.status === "Out for Delivery";
+          const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
+          return `
+            <div class="order-card active-card">
+              <div class="ord-top">
+                <span class="ord-id">${esc(o.id)}</span>
+                <span class="ord-badge active">${esc(o.deliveryStatus || o.status)}</span>
+              </div>
+              <div class="loc-block">
+                <div class="loc-tag">${t("Pickup Store", "पिकअप दुकान")}</div>
+                <div class="loc-name">${esc(o.pickupStoreName || "Baharagora Store")}</div>
+                <div class="loc-sub">${esc(o.pickupStoreArea || "Baharagora")}</div>
+              </div>
+              <div class="loc-block">
+                <div class="loc-tag">${t("Drop Customer", "ग्राहक का पता")}</div>
+                <div class="loc-name">${esc(o.customer)} (${esc(o.phone)})</div>
+                <div class="loc-sub">${esc(o.address)}</div>
+              </div>
+              <div class="items-box"><strong>${t("Items:", "सामान:")}</strong> ${esc(itemsStr)}</div>
+              <div class="bill-row">
+                <span>${t("Customer Bill Total", "कुल बिल राशि")}</span>
+                <span>Rs. ${Number(o.total || 0)}</span>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-call" href="tel:${esc(o.pickupStorePhone || "")}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  ${t("Call Store", "दुकान को कॉल")}
+                </a>
+                <a class="btn btn-call" href="tel:${esc(o.phone || "")}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  ${t("Call Customer", "ग्राहक को कॉल")}
+                </a>
+              </div>
+              ${!picked ? `
+                <button class="btn btn-pickup" onclick="markPickedUp('${esc(o.id)}', this)">
+                  ${t("Picked Up from Store", "दुकान से ऑर्डर पिक किया")}
+                </button>
+              ` : `
+                <button class="btn btn-deliver" onclick="markDelivered('${esc(o.id)}', this)">
+                  ${t("Mark Delivered (+Rs. 20)", "डिलीवर पूरा करें (+Rs. 20)")}
+                </button>
+              `}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Section 1: New Store Pickup Requests
+      const newRequests = BDR.orders.filter(o =>
+        o.deliveryRequested === true &&
+        !o.riderId &&
+        o.status !== "Delivered" &&
+        o.status !== "Cancelled by Store"
+      );
+      document.getElementById("pickupCountBadge").textContent = newRequests.length;
+
+      const pickupList = document.getElementById("pickupList");
+      if (!online) {
+        pickupList.innerHTML = `<div class="empty-box">${t("You are currently Offline. Turn ON duty switch above to view and accept pickup requests.", "आप अभी ऑफलाइन हैं। पिकअप रिक्वेस्ट देखने और स्वीकार करने के लिए ऊपर ड्यूटी स्विच ऑन करें।")}</div>`;
+      } else if (!newRequests.length) {
+        pickupList.innerHTML = `<div class="empty-box">${t("No pending store pickup requests right now. New requests appear here automatically.", "अभी कोई नई दुकान पिकअप रिक्वेस्ट नहीं है। नई रिक्वेस्ट अपने आप यहां दिखेंगी।")}</div>`;
+      } else {
+        pickupList.innerHTML = newRequests.map(o => {
+          const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
+          const canAccept = r.isApproved !== false;
+          return `
+            <div class="order-card">
+              <div class="ord-top">
+                <span class="ord-id">${esc(o.id)}</span>
+                <span class="ord-badge">${esc(o.deliveryStatus || "Waiting for Delivery Boy")}</span>
+              </div>
+              <div class="loc-block">
+                <div class="loc-tag">${t("Pickup From Store", "दुकान से पिकअप")}</div>
+                <div class="loc-name">${esc(o.pickupStoreName || "Store")}</div>
+                <div class="loc-sub">${esc(o.pickupStoreArea || "Baharagora")}</div>
+              </div>
+              <div class="loc-block">
+                <div class="loc-tag">${t("Deliver To Customer", "ग्राहक का पता")}</div>
+                <div class="loc-name">${esc(o.customer)}</div>
+                <div class="loc-sub">${esc(o.address)}</div>
+              </div>
+              <div class="items-box"><strong>${t("Items:", "सामान:")}</strong> ${esc(itemsStr)}</div>
+              <div class="bill-row">
+                <span>${t("Order Bill", "ऑर्डर बिल")}: Rs. ${Number(o.total || 0)}</span>
+                <span style="color:var(--em);">${t("Your Payout: Rs. 20", "आपकी कमाई: Rs. 20")}</span>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-call" href="tel:${esc(o.pickupStorePhone || "")}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  ${t("Call Store", "दुकान को कॉल")}
+                </a>
+                <button class="btn btn-accept" ${canAccept ? "" : "disabled"} onclick="acceptDelivery('${esc(o.id)}', this)">
+                  ${t("Accept Delivery", "डिलीवरी स्वीकार करें")}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    window.onBdrUpdate = renderHome;
+
+    async function acceptDelivery(orderId, btn) {
+      if (!BDR.rider || BDR.rider.isApproved === false) return;
+      btn.disabled = true;
+      try {
+        const orderRef = db.collection("orders").doc(orderId);
+        await db.runTransaction(async (tx) => {
+          const snap = await tx.get(orderRef);
+          if (!snap.exists) throw new Error("Order not found.");
+          const data = snap.data();
+          if (data.riderId) throw new Error("Order already accepted by another rider.");
+          tx.update(orderRef, {
+            riderId: BDR.rider.uid,
+            riderName: BDR.rider.name || "Rider",
+            riderPhone: BDR.rider.phone || "",
+            deliveryStatus: "Accepted by Rider",
+            acceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        });
+      } catch (e) {
+        alert(e.message || "Could not accept order.");
+        btn.disabled = false;
+      }
+    }
+
+    async function markPickedUp(orderId, btn) {
+      btn.disabled = true;
+      try {
+        await db.collection("orders").doc(orderId).update({
+          deliveryStatus: "Picked Up from Store",
+          status: "Out for Delivery"
+        });
+      } catch (e) {
+        alert(e.message || "Failed to update pickup status.");
+        btn.disabled = false;
+      }
+    }
+
+    async function markDelivered(orderId, btn) {
+      if (!BDR.rider) return;
+      btn.disabled = true;
+      try {
+        const batch = db.batch();
+        const orderRef = db.collection("orders").doc(orderId);
+        const riderRef = db.collection("riders").doc(BDR.rider.uid);
+
+        batch.update(orderRef, {
+          status: "Delivered",
+          deliveryStatus: "Delivered",
+          deliveredAt: firebase.firestore.FieldValue.serverTimestamp(),
+          finalizedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        batch.update(riderRef, {
+          totalDeliveries: firebase.firestore.FieldValue.increment(1),
+          totalEarnings: firebase.firestore.FieldValue.increment(20)
+        });
+
+        await batch.commit();
+      } catch (e) {
+        alert(e.message || "Failed to complete delivery.");
+        btn.disabled = false;
+      }
+    }
+
+    BDR.init({ isLoginPage: false });
+  </script>
+</body>
+</html>
