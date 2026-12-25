@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E3A8A" />
   <title>Baharagora Delivery Partner - Login & KYC</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="https://iili.io/Ba5d7jvT.png" />
+  <link rel="apple-touch-icon" href="https://iili.io/Ba5d7jvT.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -11,106 +15,151 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #D97706;
-      --goldl: #FEF3C7;
+      --nav1: #0F172A;
+      --nav2: #1E3A8A;
+      --pri: #2563EB;
+      --pri-d: #1D4ED8;
+      --pri-t: #EFF6FF;
+      --em: #059669;
+      --em-d: #065F46;
+      --em-t: #ECFDF5;
+      --amb: #D97706;
+      --amb-t: #FFFBEB;
       --dng: #DC2626;
-      --dngt: #FEF2F2;
-      --bg: #F8FAFC;
+      --dng-t: #FEF2F2;
+      --bg: #F1F5F9;
       --w: #FFFFFF;
       --txt: #0F172A;
       --mut: #64748B;
       --bd: #E2E8F0;
-      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+      --sh: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--txt); min-height: 100vh; display: flex; flex-direction: column; }
     .app-shell { max-width: 520px; width: 100%; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w); padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, var(--nav1) 0%, var(--nav2) 100%);
+      color: var(--w); padding: 12px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
     }
-    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-box {
-      width: 50px; height: 50px; border-radius: 13px;
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
-      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+      width: 48px; height: 48px; border-radius: 13px;
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--w);
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
-    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: #BFDBFE; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
-      background: rgba(255,255,255,0.1); color: var(--w);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
-      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(255,255,255,0.12); color: var(--w);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 9px;
+      padding: 7px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
-    .content { padding: 16px; flex: 1; }
+    .hdr-btn.install { background: #10B981; border-color: #34D399; color: #FFFFFF; }
+    .hdr-btn.danger { background: rgba(220,38,38,0.22); border-color: rgba(248,113,113,0.45); color: #FECACA; }
+
+    .content { padding: 15px; flex: 1; }
+
+    /* AUDIO GUIDE BANNER */
+    .audio-bar {
+      background: var(--w); border: 1.5px solid #BFDBFE; border-radius: 15px;
+      padding: 12px 14px; box-shadow: var(--sh); margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .audio-bar.playing {
+      background: var(--pri-t); border-color: var(--pri);
+    }
+    .audio-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .audio-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--pri), var(--nav2));
+      color: var(--w); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .audio-bar.playing .audio-icon {
+      background: linear-gradient(135deg, var(--em), var(--em-d));
+      animation: pulseRing 1.4s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+    .audio-title { font-size: 13.5px; font-weight: 800; color: var(--txt); }
+    .audio-sub { font-size: 11.5px; color: var(--mut); margin-top: 2px; line-height: 1.35; }
+    .audio-btn {
+      background: var(--pri); color: var(--w); border: none;
+      border-radius: 10px; padding: 9px 13px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .audio-bar.playing .audio-btn { background: var(--dng); }
+
     .hero-card {
-      background: linear-gradient(135deg, var(--obs) 0%, var(--emd) 100%);
-      color: var(--w); border-radius: 16px; padding: 20px; box-shadow: var(--sh); margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--nav1) 0%, var(--nav2) 60%, #1D4ED8 100%);
+      color: var(--w); border-radius: 18px; padding: 20px; box-shadow: 0 8px 24px rgba(30, 58, 138, 0.22);
+      margin-bottom: 15px;
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.45);
-      color: #6EE7B7; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
       margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .hero-card h1 { font-size: 21px; font-weight: 800; line-height: 1.28; margin-bottom: 8px; }
-    .hero-card p { font-size: 13.5px; color: #E2E8F0; line-height: 1.5; }
+    .hero-card h1 { font-size: 20px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    .hero-card p { font-size: 13px; color: #DBEAFE; line-height: 1.52; }
     .perks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .perk-item {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 11px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 13px; padding: 11px 12px;
     }
-    .perk-val { font-size: 16px; font-weight: 800; color: #34D399; }
-    .perk-lbl { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+    .perk-val { font-size: 16px; font-weight: 800; color: #6EE7B7; }
+    .perk-val.night { color: #FCD34D; }
+    .perk-lbl { font-size: 11.5px; color: #E2E8F0; margin-top: 2px; }
+
     .card {
       background: var(--w); border: 1px solid var(--bd);
-      border-radius: 16px; padding: 18px; box-shadow: var(--sh); margin-bottom: 16px;
+      border-radius: 16px; padding: 18px; box-shadow: var(--sh); margin-bottom: 15px;
     }
-    .card-title { font-size: 16px; font-weight: 700; color: var(--txt); margin-bottom: 6px; }
+    .card-title { font-size: 15.5px; font-weight: 800; color: var(--txt); margin-bottom: 6px; }
     .card-desc { font-size: 13px; color: var(--mut); line-height: 1.5; margin-bottom: 14px; }
     .google-btn {
-      width: 100%; background: var(--obs); color: var(--w); border: none;
+      width: 100%; background: var(--nav1); color: var(--w); border: none;
       border-radius: 12px; padding: 14px 16px; font-size: 14.5px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
     }
     .google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .form-group { margin-bottom: 13px; }
-    .form-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--txt); margin-bottom: 5px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--txt); margin-bottom: 5px; }
     .form-input, .form-select {
       width: 100%; padding: 11px 12px; border: 1.5px solid var(--bd);
       border-radius: 10px; font-size: 14px; color: var(--txt); background: var(--w); outline: none;
     }
-    .form-input:focus, .form-select:focus { border-color: var(--eml); }
+    .form-input:focus, .form-select:focus { border-color: var(--pri); }
     .submit-btn {
       width: 100%; background: var(--em); color: var(--w); border: none;
-      border-radius: 12px; padding: 13px 16px; font-size: 14.5px; font-weight: 700;
+      border-radius: 12px; padding: 13px 16px; font-size: 14.5px; font-weight: 800;
       cursor: pointer; margin-top: 4px;
     }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .err-box {
-      background: var(--dngt); color: var(--dng); border: 1px solid #FECACA;
+      background: var(--dng-t); color: var(--dng); border: 1px solid #FECACA;
       padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
       margin-bottom: 12px; display: none;
     }
-    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .steps-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--txt); }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .steps-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--txt); line-height: 1.45; }
     .step-num {
-      width: 24px; height: 24px; border-radius: 7px; background: var(--emt); color: var(--emd);
+      width: 24px; height: 24px; border-radius: 8px; background: var(--pri-t); color: var(--pri-d);
       font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.84); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-overlay.open { display: flex; }
@@ -118,7 +167,7 @@
     .modal-inner img { width: 100%; border-radius: 12px; display: block; }
     .modal-close {
       position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
-      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
+      border-radius: 50%; background: var(--nav1); color: var(--w); border: 2px solid var(--w);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .hidden { display: none !important; }
@@ -129,37 +178,63 @@
     <header class="top-header">
       <div class="brand-left">
         <div class="logo-box" onclick="BDR.openLogoModal()" title="View Logo">
-          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+          <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Logo" />
         </div>
-        <div>
+        <div style="min-width:0;">
           <div class="brand-title">BG Delivery Partner</div>
           <div class="brand-sub" id="hdrSub">Baharagora Hyperlocal Rider Portal</div>
         </div>
       </div>
       <div class="header-actions">
+        <button class="hdr-btn install" id="installBtn" onclick="BDR.installApp()" title="Install App">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="installTxt">Install</span>
+        </button>
         <button class="hdr-btn" onclick="BDR.toggleLang()" id="langBtn">HI / EN</button>
-        <button class="hdr-btn danger hidden" id="logoutBtn" onclick="BDR.logout()">
+        <button class="hdr-btn danger hidden" id="logoutBtn" onclick="BDR.logout()" title="Logout">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span id="logoutTxt">Logout</span>
         </button>
       </div>
     </header>
 
     <main class="content">
+      <!-- AUDIO SPEAKER GUIDE FOR NON-READERS -->
+      <section class="audio-bar" id="audioBar">
+        <div class="audio-left">
+          <div class="audio-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="audio-title" id="audioTitle">आवाज़ में सुनें • Audio Guide</div>
+            <div class="audio-sub" id="audioSub">पढ़ने में दिक्कत हो तो दबाएं — पूरी जानकारी हिंदी में सुनें</div>
+          </div>
+        </div>
+        <button type="button" class="audio-btn" id="audioBtn" onclick="toggleAudioGuide()">
+          <svg id="audioBtnIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span id="audioBtnTxt">सुनें</span>
+        </button>
+      </section>
+
       <section class="hero-card">
         <div class="hero-badge">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span id="heroBadge">BAHARAGORA YOUTH EARNING PROGRAM</span>
         </div>
         <h1 id="heroTitle">Deliver Local Orders in Baharagora & Earn Rs. 20 Per Order</h1>
-        <p id="heroDesc">Join Baharagora Market as a verified local delivery partner. Pick up packed orders from nearby stores and deliver across Baharagora town with instant payout tracking and late-night bonus (10 PM - 6 AM).</p>
+        <p id="heroDesc">Join Baharagora Market as a verified local delivery partner. Pick up packed orders from nearby stores and deliver across Baharagora town with live payout tracking and late-night bonus (10 PM - 6 AM).</p>
         <div class="perks-grid">
           <div class="perk-item">
-            <div class="perk-val">Rs. 20 / Order</div>
+            <div class="perk-val" id="perkBaseVal">Rs. 20 / Order</div>
             <div class="perk-lbl" id="perk1Lbl">Base delivery payout per drop</div>
           </div>
           <div class="perk-item">
-            <div class="perk-val">+Rs. 15 Bonus</div>
+            <div class="perk-val night" id="perkNightVal">+Rs. 15 Bonus</div>
             <div class="perk-lbl" id="perk2Lbl">Late-night shift (10 PM - 6 AM)</div>
           </div>
         </div>
@@ -188,7 +263,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" id="lblPhone">10-Digit Mobile Number</label>
-            <input type="tel" id="kycPhone" class="form-input" maxlength="10" pattern="[0-9]{10}" required placeholder="e.g. 9876543210" />
+            <input type="tel" id="kycPhone" class="form-input" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="e.g. 9876543210" />
           </div>
           <div class="form-group">
             <label class="form-label" id="lblVehicle">Vehicle Type</label>
@@ -212,7 +287,7 @@
         <ul class="steps-list">
           <li>
             <span class="step-num">1</span>
-            <span id="step1">Switch your duty status to <strong>Online</strong> on the Home tab whenever you are ready to ride.</span>
+            <span id="step1">Switch your duty status to <strong>Online</strong> on the Live Duty tab whenever you are ready to ride.</span>
           </li>
           <li>
             <span class="step-num">2</span>
@@ -220,7 +295,7 @@
           </li>
           <li>
             <span class="step-num">3</span>
-            <span id="step3">Deliver to the customer address in Baharagora and mark Delivered to add Rs. 20 instantly to your earnings.</span>
+            <span id="step3">Check whether the order is COD or Online Paid, deliver to the customer in Baharagora, and mark Delivered to credit your payout instantly.</span>
           </li>
         </ul>
       </section>
@@ -233,35 +308,94 @@
       <button class="modal-close" onclick="BDR.closeLogoModal()" aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+      <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Brand Logo" />
     </div>
   </div>
 
   <script src="rider.js"></script>
   <script>
     let currentUser = null;
+    let isSpeaking = false;
+
+    function updateAudioUI() {
+      const bar = document.getElementById("audioBar");
+      const btnTxt = document.getElementById("audioBtnTxt");
+      const btnIcon = document.getElementById("audioBtnIcon");
+      const t = BDR.t.bind(BDR);
+
+      if (isSpeaking) {
+        bar.classList.add("playing");
+        btnTxt.textContent = t("Stop", "रोकें");
+        btnIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
+      } else {
+        bar.classList.remove("playing");
+        btnTxt.textContent = t("Listen", "सुनें");
+        btnIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+      }
+    }
+
+    function toggleAudioGuide() {
+      if (isSpeaking) {
+        BDR.stopSpeak();
+        isSpeaking = false;
+        updateAudioUI();
+        return;
+      }
+
+      const base = BDR.getBaseFee();
+      const bonus = BDR.getLateNightBonus();
+      const nightTotal = base + bonus;
+      const isKycVisible = !document.getElementById("kycCard").classList.contains("hidden");
+
+      // Always speak easy, natural Hindi so non-readers in Baharagora can understand immediately
+      const hindiScript = isKycVisible
+        ? `नमस्ते! आपका गूगल लॉगिन पूरा हो गया है। अब डिलीवरी शुरू करने के लिए नीचे वाला छोटा फॉर्म भरें। पहले बॉक्स में अपना पूरा नाम लिखें। दूसरे बॉक्स में अपना दस अंकों का मोबाइल नंबर लिखें। तीसरे बॉक्स में अपनी गाड़ी चुनें, जैसे बाइक, स्कूटर या साइकिल। और चौथे बॉक्स में बहरागोड़ा का अपना इलाका लिखें। फिर नीचे हरे बटन पर क्लिक करें। इसके बाद आपका डिलीवरी डैशबोर्ड खुल जाएगा।`
+        : `नमस्ते! बहरागोड़ा मार्केट डिलीवरी पार्टनर ऐप में आपका स्वागत है। यहां आप बहरागोड़ा की नजदीकी दुकानों से ऑर्डर लेकर ग्राहकों के घर पहुंचा कर कमाई कर सकते हैं। हर सामान्य डिलीवरी पर आपको ${base} रुपये मिलते हैं। और रात दस बजे से सुबह छह बजे के बीच डिलीवरी करने पर ${bonus} रुपये का लेट नाइट बोनस भी मिलता है, यानी कुल ${nightTotal} रुपये प्रति ऑर्डर। शुरू करने के लिए नीचे काले रंग के कंटिन्यू विद गूगल बटन पर क्लिक करें, और एक बार अपना नाम, मोबाइल नंबर और गाड़ी की जानकारी भर दें। काम बहुत आसान है: ऑनलाइन बटन चालू करें, दुकान से सामान उठाएं, ग्राहक को दें और अपनी कमाई सीधे ऐप में देखें।`;
+
+      isSpeaking = true;
+      updateAudioUI();
+      BDR.speak(hindiScript, "hi-IN", () => {
+        isSpeaking = false;
+        updateAudioUI();
+      });
+    }
+
+    window.addEventListener("beforeunload", () => BDR.stopSpeak());
 
     function renderTexts() {
       const t = BDR.t.bind(BDR);
+      const base = BDR.getBaseFee();
+      const bonus = BDR.getLateNightBonus();
+
       document.getElementById("hdrSub").textContent = t("Baharagora Hyperlocal Rider Portal", "बहरागोड़ा लोकल डिलीवरी पार्टनर पोर्टल");
-      document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
+      document.getElementById("installTxt").textContent = t("Install", "इंस्टॉल");
+      document.getElementById("audioTitle").textContent = t("Audio Guide (Hindi Voice)", "आवाज़ में सुनें (हिंदी गाइड)");
+      document.getElementById("audioSub").textContent = t(
+        "Tap Listen to hear full instructions in simple Hindi",
+        "पढ़ने में दिक्कत हो तो दबाएं — पूरी जानकारी हिंदी में सुनें"
+      );
+
       document.getElementById("heroBadge").textContent = t("BAHARAGORA YOUTH EARNING PROGRAM", "बहरागोड़ा युवा रोजगार कार्यक्रम");
       document.getElementById("heroTitle").textContent = t(
-        "Deliver Local Orders in Baharagora & Earn Rs. 20 Per Order",
-        "बहरागोड़ा में लोकल ऑर्डर डिलीवर करें और प्रति ऑर्डर Rs. 20 कमाएं"
+        `Deliver Local Orders in Baharagora & Earn Rs. ${base} Per Order`,
+        `बहरागोड़ा में लोकल ऑर्डर डिलीवर करें और प्रति ऑर्डर Rs. ${base} कमाएं`
       );
       document.getElementById("heroDesc").textContent = t(
-        "Join Baharagora Market as a verified local delivery partner. Pick up packed orders from nearby stores and deliver across Baharagora town with instant payout tracking and late-night bonus (10 PM - 6 AM).",
-        "बहरागोड़ा मार्केट से डिलीवरी पार्टनर के रूप में जुड़ें। नजदीकी दुकानों से पैक किए गए ऑर्डर लें और बहरागोड़ा में डिलीवर करके हर ऑर्डर पर Rs. 20 + लेट-नाइट बोनस (रात 10 से सुबह 6 बजे) कमाएं।"
+        `Join Baharagora Market as a local delivery partner. Pick up packed orders from nearby stores and deliver across Baharagora with live payout tracking and +Rs. ${bonus} late-night bonus (10 PM - 6 AM).`,
+        `बहरागोड़ा मार्केट से डिलीवरी पार्टनर के रूप में जुड़ें। नजदीकी दुकानों से पैक किए गए ऑर्डर लें और बहरागोड़ा में डिलीवर करके हर ऑर्डर पर Rs. ${base} + Rs. ${bonus} लेट-नाइट बोनस (रात 10 से सुबह 6 बजे) कमाएं।`
       );
+      document.getElementById("perkBaseVal").textContent = t(`Rs. ${base} / Order`, `Rs. ${base} / ऑर्डर`);
+      document.getElementById("perkNightVal").textContent = t(`+Rs. ${bonus} Bonus`, `+Rs. ${bonus} बोनस`);
       document.getElementById("perk1Lbl").textContent = t("Base delivery payout per drop", "प्रति डिलीवरी बेस कमाई");
       document.getElementById("perk2Lbl").textContent = t("Late-night shift (10 PM - 6 AM)", "लेट-नाइट शिफ्ट (रात 10 - सुबह 6)");
+
       document.getElementById("loginTitle").textContent = t("Partner Sign In", "पार्टनर साइन इन");
       document.getElementById("loginDesc").textContent = t(
         "Sign in with your Google account to register as a Baharagora Market delivery partner or resume your active duty dashboard.",
         "नया रजिस्ट्रेशन करने या अपने डिलीवरी डैशबोर्ड पर जाने के लिए Google अकाउंट से साइन इन करें।"
       );
       document.getElementById("googleBtnTxt").textContent = t("Continue with Google", "Google से आगे बढ़ें");
+
       document.getElementById("kycTitle").textContent = t("One-Time Rider KYC Verification", "एक बार का राइडर KYC सत्यापन");
       document.getElementById("kycDesc").textContent = t(
         "Complete your rider profile once to start accepting store pickup requests in Baharagora.",
@@ -272,19 +406,21 @@
       document.getElementById("lblVehicle").textContent = t("Vehicle Type", "वाहन का प्रकार");
       document.getElementById("lblArea").textContent = t("Primary Baharagora Zone", "बहरागोड़ा का मुख्य क्षेत्र");
       document.getElementById("kycSubmitBtn").textContent = t("Save Profile & Go to Dashboard", "प्रोफाइल सेव करें और डैशबोर्ड खोलें");
+
       document.getElementById("howTitle").textContent = t("How Delivery Duty Works", "डिलीवरी ड्यूटी कैसे काम करती है");
       document.getElementById("step1").innerHTML = t(
-        "Switch your duty status to <strong>Online</strong> on the Home tab whenever you are ready to ride.",
-        "जब भी आप डिलीवरी के लिए तैयार हों, Home टैब पर अपनी ड्यूटी को <strong>Online</strong> करें।"
+        "Switch your duty status to <strong>Online</strong> on the Live Duty tab whenever you are ready to ride.",
+        "जब भी आप डिलीवरी के लिए तैयार हों, लाइव ड्यूटी टैब पर अपनी ड्यूटी को <strong>Online</strong> करें।"
       );
       document.getElementById("step2").textContent = t(
         "Accept nearby store pickup requests, call the shop if needed, and collect the packed order.",
         "नजदीकी दुकान की पिकअप रिक्वेस्ट स्वीकार करें, जरूरत हो तो दुकानदार को कॉल करें और ऑर्डर पिक करें।"
       );
       document.getElementById("step3").textContent = t(
-        "Deliver to the customer address in Baharagora and mark Delivered to add Rs. 20 instantly to your earnings.",
-        "बहरागोड़ा में ग्राहक के पते पर ऑर्डर पहुंचाएं और Delivered मार्क करके तुरंत Rs. 20 अपनी कमाई में जोड़ें।"
+        `Check whether the order is COD or Online Paid, deliver to the customer in Baharagora, and mark Delivered to earn Rs. ${base} (+Rs. ${bonus} late-night) instantly.`,
+        `चेक करें कि ऑर्डर COD है या ऑनलाइन पेड, ग्राहक के पते पर डिलीवर करें और Delivered मार्क करके तुरंत Rs. ${base} (+Rs. ${bonus} लेट-नाइट) अपनी कमाई में जोड़ें।`
       );
+      updateAudioUI();
     }
 
     window.onBdrUpdate = renderTexts;
@@ -343,7 +479,7 @@
       const area = document.getElementById("kycArea").value.trim();
 
       if (!/^[0-9]{10}$/.test(phone)) {
-        err.textContent = "Please enter a valid 10-digit mobile number.";
+        err.textContent = BDR.t("Please enter a valid 10-digit mobile number.", "कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
         err.style.display = "block";
         return;
       }
