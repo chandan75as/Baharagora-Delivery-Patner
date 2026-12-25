@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E3A8A" />
   <title>Baharagora Delivery Partner - Live Duty</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="https://iili.io/Ba5d7jvT.png" />
+  <link rel="apple-touch-icon" href="https://iili.io/Ba5d7jvT.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -11,72 +15,73 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #D97706;
-      --goldl: #FEF3C7;
+      --nav1: #0F172A;
+      --nav2: #1E3A8A;
+      --pri: #2563EB;
+      --pri-d: #1D4ED8;
+      --pri-t: #EFF6FF;
+      --em: #059669;
+      --em-d: #065F46;
+      --em-t: #ECFDF5;
+      --amb: #D97706;
+      --amb-t: #FFFBEB;
+      --night: #312E81;
+      --night-t: #EEF2FF;
       --dng: #DC2626;
-      --dngt: #FEF2F2;
-      --bg: #F8FAFC;
+      --dng-t: #FEF2F2;
+      --bg: #F1F5F9;
       --w: #FFFFFF;
       --txt: #0F172A;
       --mut: #64748B;
       --bd: #E2E8F0;
-      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+      --sh: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--txt); padding-bottom: 78px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 82px; }
     .app-shell { max-width: 520px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w); padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, var(--nav1) 0%, var(--nav2) 100%);
+      color: var(--w); padding: 12px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
     }
-    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-box {
-      width: 50px; height: 50px; border-radius: 13px;
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
-      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+      width: 48px; height: 48px; border-radius: 13px;
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--w);
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .brand-title { font-size: 15.5px; font-weight: 800; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: #BFDBFE; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
-      background: rgba(255,255,255,0.1); color: var(--w);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
-      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(255,255,255,0.12); color: var(--w);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 9px;
+      padding: 7px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
-    .content { padding: 14px 16px; }
+    .hdr-btn.install { background: #10B981; border-color: #34D399; color: #FFFFFF; }
 
-    /* DUTY & EARNINGS BAR */
+    .content { padding: 14px 15px; }
+
+    /* DUTY & EARNINGS CARD */
     .duty-card {
       background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
-      padding: 15px; box-shadow: var(--sh); margin-bottom: 16px;
+      padding: 15px; box-shadow: var(--sh); margin-bottom: 14px;
     }
     .duty-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .rider-name { font-size: 15px; font-weight: 700; color: var(--txt); }
+    .rider-name { font-size: 15.5px; font-weight: 800; color: var(--txt); }
     .rider-meta { font-size: 12px; color: var(--mut); margin-top: 2px; }
-    .switch-wrap { display: flex; align-items: center; gap: 8px; }
-    .status-pill {
-      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    }
-    .status-pill.on { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
-    .status-pill.off { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
-    .toggle-switch {
-      position: relative; width: 48px; height: 26px; display: inline-block; cursor: pointer;
-    }
+    .switch-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .status-pill { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .status-pill.on { background: var(--em-t); color: var(--em-d); border: 1px solid #A7F3D0; }
+    .status-pill.off { background: var(--dng-t); color: var(--dng); border: 1px solid #FECACA; }
+    .toggle-switch { position: relative; width: 48px; height: 26px; display: inline-block; cursor: pointer; }
     .toggle-switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s;
-    }
+    .slider { position: absolute; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s; }
     .slider::before {
       content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
       background: var(--w); border-radius: 50%; transition: 0.2s;
@@ -86,14 +91,27 @@
 
     .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stat-box {
-      background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 11px 12px;
+      background: #F8FAFC; border: 1px solid var(--bd); border-radius: 12px; padding: 11px 12px;
     }
-    .stat-val { font-size: 18px; font-weight: 800; color: var(--emd); }
-    .stat-lbl { font-size: 11.5px; color: var(--mut); margin-top: 2px; font-weight: 500; }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--nav2); }
+    .stat-val.green { color: var(--em-d); }
+    .stat-lbl { font-size: 11px; color: var(--mut); margin-top: 2px; font-weight: 600; }
+
+    .rate-strip {
+      margin-top: 10px; padding: 8px 11px; border-radius: 10px;
+      background: var(--pri-t); border: 1px solid #BFDBFE;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; font-weight: 700; color: var(--nav2); flex-wrap: wrap;
+    }
+    .night-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--night); color: #FDE68A; padding: 3px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800;
+    }
 
     .blocked-banner {
-      background: var(--dngt); border: 1px solid #FECACA; color: var(--dng);
-      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 600; margin-bottom: 14px;
+      background: var(--dng-t); border: 1px solid #FECACA; color: var(--dng);
+      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
     }
 
     .sec-head {
@@ -102,27 +120,46 @@
     }
     .sec-title { font-size: 15px; font-weight: 800; color: var(--txt); display: flex; align-items: center; gap: 7px; }
     .count-badge {
-      background: var(--obs); color: var(--w); font-size: 11px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px;
+      background: var(--nav2); color: var(--w); font-size: 11px; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px;
     }
 
     .order-card {
       background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
       padding: 15px; box-shadow: var(--sh); margin-bottom: 12px;
     }
-    .order-card.active-card { border: 1.5px solid var(--eml); }
-    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
-    .ord-badge {
-      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: var(--goldl); color: var(--gold);
+    .order-card.active-card { border: 1.5px solid var(--pri); }
+    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ord-id-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--nav1); }
+    .late-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--night-t); color: var(--night); border: 1px solid #C7D2FE;
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px;
     }
-    .ord-badge.active { background: var(--emt); color: var(--emd); }
+    .ord-badge {
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: var(--amb-t); color: var(--amb); border: 1px solid #FDE68A;
+    }
+    .ord-badge.active { background: var(--pri-t); color: var(--pri-d); border-color: #BFDBFE; }
+
+    /* COD / PAYMENT CLARITY BOX */
+    .pay-banner {
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .pay-banner.cod { background: var(--amb-t); border: 1.5px solid #F59E0B; color: #92400E; }
+    .pay-banner.partial { background: var(--pri-t); border: 1.5px solid #60A5FA; color: var(--nav2); }
+    .pay-banner.paid { background: var(--em-t); border: 1.5px solid #34D399; color: var(--em-d); }
+    .pay-main { font-size: 12.5px; font-weight: 800; }
+    .pay-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; font-weight: 600; }
+    .pay-amt { font-size: 16px; font-weight: 800; white-space: nowrap; }
+
     .loc-block {
-      background: var(--bg); border: 1px solid var(--bd); border-radius: 11px;
+      background: #F8FAFC; border: 1px solid var(--bd); border-radius: 11px;
       padding: 10px 12px; margin-bottom: 9px;
     }
-    .loc-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--mut); letter-spacing: 0.4px; }
+    .loc-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--mut); letter-spacing: 0.4px; }
     .loc-name { font-size: 14px; font-weight: 700; color: var(--txt); margin-top: 2px; }
     .loc-sub { font-size: 12.5px; color: var(--mut); margin-top: 2px; line-height: 1.4; }
     .items-box {
@@ -130,8 +167,12 @@
       padding: 8px 10px; border-radius: 9px; margin-bottom: 10px; line-height: 1.45;
     }
     .bill-row {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 13.5px; font-weight: 700; margin-bottom: 12px; padding-top: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 700; margin-bottom: 12px; padding-top: 4px; flex-wrap: wrap;
+    }
+    .payout-chip {
+      background: var(--em-t); color: var(--em-d); border: 1px solid #A7F3D0;
+      padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 800;
     }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .btn {
@@ -139,33 +180,35 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-decoration: none;
     }
-    .btn-call { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .btn-call { background: var(--pri-t); color: var(--pri-d); border: 1px solid #BFDBFE; }
+    .btn-call.disabled { opacity: 0.5; pointer-events: none; }
     .btn-accept { width: 100%; background: var(--em); color: var(--w); }
-    .btn-pickup { width: 100%; background: var(--obs); color: var(--w); }
+    .btn-pickup { width: 100%; background: var(--nav2); color: var(--w); }
     .btn-deliver { width: 100%; background: var(--em); color: var(--w); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .empty-box {
-      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
-      padding: 22px 16px; text-align: center; color: var(--mut); font-size: 13px;
+      background: var(--w); border: 1px dashed #CBD5E1; border-radius: 14px;
+      padding: 22px 16px; text-align: center; color: var(--mut); font-size: 13px; line-height: 1.45;
     }
 
-    /* BOTTOM NAV */
+    /* BOTTOM NAV - 3 TABS */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       max-width: 520px; width: 100%; background: var(--w);
-      border-top: 1px solid var(--bd); display: grid; grid-template-columns: 1fr 1fr;
-      padding: 7px 12px; gap: 10px; z-index: 45;
+      border-top: 1px solid var(--bd); display: grid; grid-template-columns: 1fr 1fr 1fr;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); gap: 6px; z-index: 45;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
     .nav-tab {
       text-decoration: none; color: var(--mut); border-radius: 11px;
-      padding: 8px 10px; display: flex; flex-direction: column; align-items: center;
-      gap: 3px; font-size: 11.5px; font-weight: 700;
+      padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; font-size: 11px; font-weight: 700;
     }
-    .nav-tab.active { background: var(--emt); color: var(--emd); }
+    .nav-tab.active { background: var(--pri-t); color: var(--pri-d); }
 
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.84); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-overlay.open { display: flex; }
@@ -173,7 +216,7 @@
     .modal-inner img { width: 100%; border-radius: 12px; display: block; }
     .modal-close {
       position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
-      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
+      border-radius: 50%; background: var(--nav1); color: var(--w); border: 2px solid var(--w);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
   </style>
@@ -183,19 +226,19 @@
     <header class="top-header">
       <div class="brand-left">
         <div class="logo-box" onclick="BDR.openLogoModal()" title="View Logo">
-          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+          <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Logo" />
         </div>
-        <div>
+        <div style="min-width:0;">
           <div class="brand-title">BG Delivery Partner</div>
           <div class="brand-sub" id="hdrSub">Live Pickup & Delivery Duty</div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="hdr-btn" onclick="BDR.toggleLang()">HI / EN</button>
-        <button class="hdr-btn danger" onclick="BDR.logout()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span id="logoutTxt">Logout</span>
+        <button class="hdr-btn install" id="installBtn" onclick="BDR.installApp()" title="Install App">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="installTxt">Install</span>
         </button>
+        <button class="hdr-btn" onclick="BDR.toggleLang()">HI / EN</button>
       </div>
     </header>
 
@@ -205,7 +248,7 @@
       <!-- DUTY & EARNINGS CARD -->
       <section class="duty-card">
         <div class="duty-top">
-          <div>
+          <div style="min-width:0;">
             <div class="rider-name" id="riderName">Loading Rider...</div>
             <div class="rider-meta" id="riderMeta">Baharagora Zone</div>
           </div>
@@ -219,30 +262,37 @@
         </div>
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-val" id="todayEarnVal">Rs. 0</div>
-            <div class="stat-lbl" id="todayEarnLbl">Today's Earnings (Rs. 20/drop)</div>
+            <div class="stat-val green" id="todayEarnVal">Rs. 0</div>
+            <div class="stat-lbl" id="todayEarnLbl">Today's Earnings</div>
           </div>
           <div class="stat-box">
             <div class="stat-val" id="completedCountVal">0</div>
             <div class="stat-lbl" id="completedCountLbl">Completed Deliveries</div>
           </div>
         </div>
+        <div class="rate-strip">
+          <span id="liveRateTxt">Base: Rs. 20 / drop | Late-Night (10 PM - 6 AM): +Rs. 15</span>
+          <span id="nightActivePill" class="night-pill" style="display:none;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="nightActiveTxt">Night Bonus Active</span>
+          </span>
+        </div>
       </section>
 
-      <!-- SECTION 2: MY ACTIVE DELIVERY -->
+      <!-- SECTION 1: MY ACTIVE DELIVERY -->
       <div class="sec-head">
         <div class="sec-title">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.3"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
           <span id="secActiveTitle">My Active Delivery</span>
         </div>
         <span class="count-badge" id="activeCountBadge">0</span>
       </div>
       <div id="activeList"></div>
 
-      <!-- SECTION 1: NEW STORE PICKUP REQUESTS -->
+      <!-- SECTION 2: NEW STORE PICKUP REQUESTS -->
       <div class="sec-head">
         <div class="sec-title">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span id="secPickupTitle">New Store Pickup Requests</span>
         </div>
         <span class="count-badge" id="pickupCountBadge">0</span>
@@ -257,7 +307,11 @@
       </a>
       <a href="history.html" class="nav-tab">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span id="navHistory">History & Earnings</span>
+        <span id="navHistory">History</span>
+      </a>
+      <a href="profile.html" class="nav-tab">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="navProfile">Profile</span>
       </a>
     </nav>
   </div>
@@ -268,7 +322,7 @@
       <button class="modal-close" onclick="BDR.closeLogoModal()" aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+      <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Brand Logo" />
     </div>
   </div>
 
@@ -280,31 +334,84 @@
       }[m]));
     }
 
-    function isToday(ts) {
-      if (!ts) return false;
-      const d = new Date(ts);
-      const now = new Date();
-      return d.getDate() === now.getDate() &&
-             d.getMonth() === now.getMonth() &&
-             d.getFullYear() === now.getFullYear();
+    function formatItems(o) {
+      if (Array.isArray(o.items) && o.items.length) {
+        return o.items.map(it => typeof it === "string" ? it : `${it.name || "Item"} x${it.qty || 1}`).join(", ");
+      }
+      if (Array.isArray(o.itemsDetailed) && o.itemsDetailed.length) {
+        return o.itemsDetailed.map(it => `${it.name || "Item"} (${it.storeName || ""}) x${it.qty || 1}`).join(", ");
+      }
+      return BDR.t("Packed Store Order", "दुकान का पैक ऑर्डर");
+    }
+
+    function renderPaymentBanner(o) {
+      const t = BDR.t.bind(BDR);
+      const p = BDR.getPaymentInfo(o);
+
+      if (p.mode === "paid") {
+        return `
+          <div class="pay-banner paid">
+            <div>
+              <div class="pay-main">${t("ONLINE PAID — DO NOT COLLECT CASH", "ऑनलाइन पेड — पैसे न लें")}</div>
+              <div class="pay-sub">${esc(p.planText)}</div>
+            </div>
+            <div class="pay-amt">Rs. 0</div>
+          </div>
+        `;
+      }
+
+      if (p.mode === "partial") {
+        return `
+          <div class="pay-banner partial">
+            <div>
+              <div class="pay-main">${t("COLLECT REMAINING COD / UPI", "बाकी COD / UPI लें")}</div>
+              <div class="pay-sub">${t(`Advance Paid: Rs. ${p.advancePaid} | Bill: Rs. ${p.totalBill}`, `एडवांस जमा: Rs. ${p.advancePaid} | कुल बिल: Rs. ${p.totalBill}`)}</div>
+            </div>
+            <div class="pay-amt">Rs. ${p.codToCollect}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pay-banner cod">
+          <div>
+            <div class="pay-main">${t("COLLECT CASH / UPI FROM CUSTOMER", "ग्राहक से कैश / UPI लें")}</div>
+            <div class="pay-sub">${esc(p.planText)}</div>
+          </div>
+          <div class="pay-amt">Rs. ${p.codToCollect}</div>
+        </div>
+      `;
     }
 
     function renderHome() {
       const t = BDR.t.bind(BDR);
+      const base = BDR.getBaseFee();
+      const bonus = BDR.getLateNightBonus();
+      const nowIsLate = BDR.isLateNight(Date.now()) && bonus > 0;
+
       document.getElementById("hdrSub").textContent = t("Live Pickup & Delivery Duty", "लाइव पिकअप और डिलीवरी ड्यूटी");
-      document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
-      document.getElementById("todayEarnLbl").textContent = t("Today's Earnings (Rs. 20/drop)", "आज की कमाई (Rs. 20/ऑर्डर)");
+      document.getElementById("installTxt").textContent = t("Install", "इंस्टॉल");
+      document.getElementById("todayEarnLbl").textContent = t("Today's Earnings", "आज की कुल कमाई");
       document.getElementById("completedCountLbl").textContent = t("Completed Deliveries", "कुल पूरी की गई डिलीवरी");
       document.getElementById("secActiveTitle").textContent = t("My Active Delivery", "मेरी सक्रिय डिलीवरी");
       document.getElementById("secPickupTitle").textContent = t("New Store Pickup Requests", "दुकान से नई पिकअप रिक्वेस्ट");
       document.getElementById("navHome").textContent = t("Live Duty", "लाइव ड्यूटी");
-      document.getElementById("navHistory").textContent = t("History & Earnings", "हिस्ट्री और कमाई");
+      document.getElementById("navHistory").textContent = t("History", "हिस्ट्री");
+      document.getElementById("navProfile").textContent = t("Profile", "प्रोफाइल");
+
+      document.getElementById("liveRateTxt").textContent = t(
+        `Base: Rs. ${base}/drop | Late-Night (10 PM-6 AM): +Rs. ${bonus}`,
+        `बेस: Rs. ${base}/ऑर्डर | लेट-नाइट (10 PM-6 AM): +Rs. ${bonus}`
+      );
+      const nightPill = document.getElementById("nightActivePill");
+      nightPill.style.display = nowIsLate ? "inline-flex" : "none";
+      document.getElementById("nightActiveTxt").textContent = t(`Night +Rs. ${bonus} ON`, `नाइट +Rs. ${bonus} चालू`);
 
       const r = BDR.rider;
       if (!r) return;
 
       document.getElementById("riderName").textContent = r.name || "Rider";
-      document.getElementById("riderMeta").textContent = `${r.vehicle || "Bike"} | ${r.area || "Baharagora"} | ${r.phone || ""}`;
+      document.getElementById("riderMeta").textContent = `${r.vehicle || "Bike"} • ${r.area || "Baharagora"} • ${r.phone || ""}`;
 
       const online = Boolean(r.isOnline);
       const cb = document.getElementById("dutyCheckbox");
@@ -317,26 +424,27 @@
       if (r.isApproved === false) {
         approvalAlert.style.display = "block";
         approvalAlert.textContent = t(
-          "Your rider account is currently blocked/pending approval by Baharagora Market Admin.",
-          "आपका राइडर अकाउंट फिलहाल एडमिन द्वारा ब्लॉक या पेंडिंग है।"
+          "Your rider account is currently suspended/blocked by Baharagora Market Admin.",
+          "आपका राइडर अकाउंट फिलहाल बहरागोड़ा मार्केट एडमिन द्वारा सस्पेंड / ब्लॉक है।"
         );
       } else {
         approvalAlert.style.display = "none";
       }
 
       const myDelivered = BDR.orders.filter(o => o.riderId === r.uid && o.status === "Delivered");
-      const todayDeliveredCount = myDelivered.filter(o => isToday(o.ts)).length;
-      const todayEarnings = todayDeliveredCount * 20;
-      const totalDone = typeof r.totalDeliveries === "number" ? r.totalDeliveries : myDelivered.length;
+      const todayOrders = myDelivered.filter(o => BDR.isToday(BDR.getOrderTimeMs(o, true)));
+      const todayEarnings = todayOrders.reduce((sum, o) => sum + BDR.getOrderPayoutBreakdown(o).total, 0);
+      const totalDone = typeof r.totalDeliveries === "number" ? Math.max(r.totalDeliveries, myDelivered.length) : myDelivered.length;
 
       document.getElementById("todayEarnVal").textContent = "Rs. " + todayEarnings;
       document.getElementById("completedCountVal").textContent = totalDone;
 
-      // Section 2: Active Deliveries for current rider
+      // Active Deliveries for current rider
       const activeOrders = BDR.orders.filter(o =>
         o.riderId === r.uid &&
         o.status !== "Delivered" &&
-        o.status !== "Cancelled by Store"
+        o.status !== "Cancelled by Store" &&
+        o.status !== "Cancelled"
       );
       document.getElementById("activeCountBadge").textContent = activeOrders.length;
 
@@ -346,13 +454,20 @@
       } else {
         activeList.innerHTML = activeOrders.map(o => {
           const picked = o.deliveryStatus === "Picked Up from Store" || o.status === "Out for Delivery";
-          const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
+          const itemsStr = formatItems(o);
+          const pay = BDR.getOrderPayoutBreakdown(o);
+          const storePh = BDR.cleanPhone(o.pickupStorePhone);
+          const custPh = BDR.cleanPhone(o.phone);
           return `
             <div class="order-card active-card">
               <div class="ord-top">
-                <span class="ord-id">${esc(o.id)}</span>
+                <div class="ord-id-wrap">
+                  <span class="ord-id">${esc(o.id)}</span>
+                  ${pay.isLate ? `<span class="late-tag">${t(`Late-Night +Rs. ${pay.bonus}`, `लेट-नाइट +Rs. ${pay.bonus}`)}</span>` : ""}
+                </div>
                 <span class="ord-badge active">${esc(o.deliveryStatus || o.status)}</span>
               </div>
+              ${renderPaymentBanner(o)}
               <div class="loc-block">
                 <div class="loc-tag">${t("Pickup Store", "पिकअप दुकान")}</div>
                 <div class="loc-name">${esc(o.pickupStoreName || "Baharagora Store")}</div>
@@ -365,15 +480,15 @@
               </div>
               <div class="items-box"><strong>${t("Items:", "सामान:")}</strong> ${esc(itemsStr)}</div>
               <div class="bill-row">
-                <span>${t("Customer Bill Total", "कुल बिल राशि")}</span>
-                <span>Rs. ${Number(o.total || 0)}</span>
+                <span>${t("Total Bill", "कुल बिल")}: Rs. ${Number(o.total || 0)}</span>
+                <span class="payout-chip">${t("Your Payout", "आपकी कमाई")}: Rs. ${pay.total}${pay.isLate ? ` (${pay.base}+${pay.bonus})` : ""}</span>
               </div>
               <div class="btn-row">
-                <a class="btn btn-call" href="tel:${esc(o.pickupStorePhone || "")}">
+                <a class="btn btn-call ${storePh ? "" : "disabled"}" href="${storePh ? "tel:" + esc(storePh) : "javascript:void(0)"}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   ${t("Call Store", "दुकान को कॉल")}
                 </a>
-                <a class="btn btn-call" href="tel:${esc(o.phone || "")}">
+                <a class="btn btn-call ${custPh ? "" : "disabled"}" href="${custPh ? "tel:" + esc(custPh) : "javascript:void(0)"}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   ${t("Call Customer", "ग्राहक को कॉल")}
                 </a>
@@ -384,7 +499,7 @@
                 </button>
               ` : `
                 <button class="btn btn-deliver" onclick="markDelivered('${esc(o.id)}', this)">
-                  ${t("Mark Delivered (+Rs. 20)", "डिलीवर पूरा करें (+Rs. 20)")}
+                  ${t(`Mark Delivered (+Rs. ${pay.total})`, `डिलीवर पूरा करें (+Rs. ${pay.total})`)}
                 </button>
               `}
             </div>
@@ -392,12 +507,13 @@
         }).join("");
       }
 
-      // Section 1: New Store Pickup Requests
+      // New Store Pickup Requests
       const newRequests = BDR.orders.filter(o =>
         o.deliveryRequested === true &&
         !o.riderId &&
         o.status !== "Delivered" &&
-        o.status !== "Cancelled by Store"
+        o.status !== "Cancelled by Store" &&
+        o.status !== "Cancelled"
       );
       document.getElementById("pickupCountBadge").textContent = newRequests.length;
 
@@ -408,14 +524,20 @@
         pickupList.innerHTML = `<div class="empty-box">${t("No pending store pickup requests right now. New requests appear here automatically.", "अभी कोई नई दुकान पिकअप रिक्वेस्ट नहीं है। नई रिक्वेस्ट अपने आप यहां दिखेंगी।")}</div>`;
       } else {
         pickupList.innerHTML = newRequests.map(o => {
-          const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
+          const itemsStr = formatItems(o);
+          const pay = BDR.getOrderPayoutBreakdown(o);
           const canAccept = r.isApproved !== false;
+          const storePh = BDR.cleanPhone(o.pickupStorePhone);
           return `
             <div class="order-card">
               <div class="ord-top">
-                <span class="ord-id">${esc(o.id)}</span>
-                <span class="ord-badge">${esc(o.deliveryStatus || "Waiting for Delivery Boy")}</span>
+                <div class="ord-id-wrap">
+                  <span class="ord-id">${esc(o.id)}</span>
+                  ${pay.isLate ? `<span class="late-tag">${t(`Late-Night +Rs. ${pay.bonus}`, `लेट-नाइट +Rs. ${pay.bonus}`)}</span>` : ""}
+                </div>
+                <span class="ord-badge">${esc(o.deliveryStatus || "Waiting for Rider")}</span>
               </div>
+              ${renderPaymentBanner(o)}
               <div class="loc-block">
                 <div class="loc-tag">${t("Pickup From Store", "दुकान से पिकअप")}</div>
                 <div class="loc-name">${esc(o.pickupStoreName || "Store")}</div>
@@ -429,10 +551,10 @@
               <div class="items-box"><strong>${t("Items:", "सामान:")}</strong> ${esc(itemsStr)}</div>
               <div class="bill-row">
                 <span>${t("Order Bill", "ऑर्डर बिल")}: Rs. ${Number(o.total || 0)}</span>
-                <span style="color:var(--em);">${t("Your Payout: Rs. 20", "आपकी कमाई: Rs. 20")}</span>
+                <span class="payout-chip">${t("Payout", "कमाई")}: Rs. ${pay.total}${pay.isLate ? ` (${pay.base}+${pay.bonus})` : ""}</span>
               </div>
               <div class="btn-row">
-                <a class="btn btn-call" href="tel:${esc(o.pickupStorePhone || "")}">
+                <a class="btn btn-call ${storePh ? "" : "disabled"}" href="${storePh ? "tel:" + esc(storePh) : "javascript:void(0)"}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   ${t("Call Store", "दुकान को कॉल")}
                 </a>
@@ -455,9 +577,12 @@
         const orderRef = db.collection("orders").doc(orderId);
         await db.runTransaction(async (tx) => {
           const snap = await tx.get(orderRef);
-          if (!snap.exists) throw new Error("Order not found.");
+          if (!snap.exists) throw new Error(BDR.t("Order not found.", "ऑर्डर नहीं मिला।"));
           const data = snap.data();
-          if (data.riderId) throw new Error("Order already accepted by another rider.");
+          if (data.riderId) throw new Error(BDR.t("Order already accepted by another rider.", "यह ऑर्डर किसी दूसरे राइडर ने स्वीकार कर लिया है।"));
+          if (data.status === "Delivered" || data.status === "Cancelled by Store" || data.status === "Cancelled") {
+            throw new Error(BDR.t("This order is no longer active.", "यह ऑर्डर अब सक्रिय नहीं है।"));
+          }
           tx.update(orderRef, {
             riderId: BDR.rider.uid,
             riderName: BDR.rider.name || "Rider",
@@ -477,7 +602,8 @@
       try {
         await db.collection("orders").doc(orderId).update({
           deliveryStatus: "Picked Up from Store",
-          status: "Out for Delivery"
+          status: "Out for Delivery",
+          pickedUpAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (e) {
         alert(e.message || "Failed to update pickup status.");
@@ -489,23 +615,34 @@
       if (!BDR.rider) return;
       btn.disabled = true;
       try {
-        const batch = db.batch();
         const orderRef = db.collection("orders").doc(orderId);
         const riderRef = db.collection("riders").doc(BDR.rider.uid);
 
-        batch.update(orderRef, {
-          status: "Delivered",
-          deliveryStatus: "Delivered",
-          deliveredAt: firebase.firestore.FieldValue.serverTimestamp(),
-          finalizedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        // Transaction prevents accidental double-crediting on slow network / fast taps
+        await db.runTransaction(async (tx) => {
+          const snap = await tx.get(orderRef);
+          if (!snap.exists) throw new Error(BDR.t("Order not found.", "ऑर्डर नहीं मिला।"));
+          const data = snap.data();
+          if (data.status === "Delivered") return;
 
-        batch.update(riderRef, {
-          totalDeliveries: firebase.firestore.FieldValue.increment(1),
-          totalEarnings: firebase.firestore.FieldValue.increment(20)
-        });
+          const payout = BDR.getOrderPayoutBreakdown({ id: orderId, ...data });
 
-        await batch.commit();
+          tx.update(orderRef, {
+            status: "Delivered",
+            deliveryStatus: "Delivered",
+            riderPayout: payout.total,
+            riderBaseFee: payout.base,
+            riderLateBonus: payout.bonus,
+            isLateNightDelivery: payout.isLate,
+            deliveredAt: firebase.firestore.FieldValue.serverTimestamp(),
+            finalizedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          tx.update(riderRef, {
+            totalDeliveries: firebase.firestore.FieldValue.increment(1),
+            totalEarnings: firebase.firestore.FieldValue.increment(payout.total)
+          });
+        });
       } catch (e) {
         alert(e.message || "Failed to complete delivery.");
         btn.disabled = false;
