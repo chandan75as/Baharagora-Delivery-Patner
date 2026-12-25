@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E3A8A" />
   <title>Baharagora Delivery Partner - History & Earnings</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="https://iili.io/Ba5d7jvT.png" />
+  <link rel="apple-touch-icon" href="https://iili.io/Ba5d7jvT.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -11,95 +15,127 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #D97706;
-      --goldl: #FEF3C7;
+      --nav1: #0F172A;
+      --nav2: #1E3A8A;
+      --pri: #2563EB;
+      --pri-d: #1D4ED8;
+      --pri-t: #EFF6FF;
+      --em: #059669;
+      --em-d: #065F46;
+      --em-t: #ECFDF5;
+      --amb: #D97706;
+      --amb-t: #FFFBEB;
+      --night: #312E81;
+      --night-t: #EEF2FF;
       --dng: #DC2626;
-      --dngt: #FEF2F2;
-      --bg: #F8FAFC;
+      --dng-t: #FEF2F2;
+      --bg: #F1F5F9;
       --w: #FFFFFF;
       --txt: #0F172A;
       --mut: #64748B;
       --bd: #E2E8F0;
-      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+      --sh: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--txt); padding-bottom: 78px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 82px; }
     .app-shell { max-width: 520px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w); padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, var(--nav1) 0%, var(--nav2) 100%);
+      color: var(--w); padding: 12px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
     }
-    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-box {
-      width: 50px; height: 50px; border-radius: 13px;
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
-      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+      width: 48px; height: 48px; border-radius: 13px;
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--w);
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .brand-title { font-size: 15.5px; font-weight: 800; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: #BFDBFE; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
-      background: rgba(255,255,255,0.1); color: var(--w);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
-      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(255,255,255,0.12); color: var(--w);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 9px;
+      padding: 7px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
-    .content { padding: 14px 16px; }
+    .hdr-btn.install { background: #10B981; border-color: #34D399; color: #FFFFFF; }
+
+    .content { padding: 14px 15px; }
 
     .earn-hero {
-      background: linear-gradient(135deg, var(--obs), var(--emd));
-      color: var(--w); border-radius: 16px; padding: 18px; box-shadow: var(--sh); margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--nav1) 0%, var(--nav2) 60%, #1D4ED8 100%);
+      color: var(--w); border-radius: 18px; padding: 18px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.22); margin-bottom: 16px;
     }
-    .earn-lbl { font-size: 12px; color: #A7F3D0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-    .earn-amt { font-size: 30px; font-weight: 800; margin: 4px 0 12px; }
+    .earn-lbl { font-size: 11.5px; color: #BFDBFE; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .earn-amt { font-size: 32px; font-weight: 800; margin: 4px 0 14px; color: #6EE7B7; }
     .earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .earn-mini { background: rgba(255,255,255,0.09); border-radius: 11px; padding: 10px 12px; }
-    .earn-mini-val { font-size: 16px; font-weight: 800; }
-    .earn-mini-lbl { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+    .earn-mini {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .earn-mini-val { font-size: 16px; font-weight: 800; color: var(--w); }
+    .earn-mini-lbl { font-size: 11px; color: #DBEAFE; margin-top: 2px; }
 
-    .sec-title { font-size: 15px; font-weight: 800; color: var(--txt); margin-bottom: 10px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-title { font-size: 15px; font-weight: 800; color: var(--txt); }
+    .count-badge {
+      background: var(--nav2); color: var(--w); font-size: 11px; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px;
+    }
+
     .hist-card {
       background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
       padding: 14px; box-shadow: var(--sh); margin-bottom: 11px;
     }
-    .hist-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .hist-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
+    .hist-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .hist-id-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hist-id { font-size: 13.5px; font-weight: 800; color: var(--nav1); }
+    .late-tag {
+      background: var(--night-t); color: var(--night); border: 1px solid #C7D2FE;
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
     .hist-payout {
-      background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0;
+      background: var(--em-t); color: var(--em-d); border: 1px solid #A7F3D0;
       font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
+    .pay-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 7px; margin-bottom: 7px;
+    }
+    .pay-tag.cod { background: var(--amb-t); color: #92400E; border: 1px solid #FDE68A; }
+    .pay-tag.partial { background: var(--pri-t); color: var(--nav2); border: 1px solid #BFDBFE; }
+    .pay-tag.paid { background: var(--em-t); color: var(--em-d); border: 1px solid #A7F3D0; }
+
     .hist-row { font-size: 12.5px; color: var(--mut); margin-top: 4px; line-height: 1.45; }
     .hist-row strong { color: var(--txt); }
     .empty-box {
-      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
-      padding: 24px 16px; text-align: center; color: var(--mut); font-size: 13px;
+      background: var(--w); border: 1px dashed #CBD5E1; border-radius: 14px;
+      padding: 26px 16px; text-align: center; color: var(--mut); font-size: 13px; line-height: 1.45;
     }
 
+    /* BOTTOM NAV - 3 TABS */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       max-width: 520px; width: 100%; background: var(--w);
-      border-top: 1px solid var(--bd); display: grid; grid-template-columns: 1fr 1fr;
-      padding: 7px 12px; gap: 10px; z-index: 45;
+      border-top: 1px solid var(--bd); display: grid; grid-template-columns: 1fr 1fr 1fr;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); gap: 6px; z-index: 45;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
     .nav-tab {
       text-decoration: none; color: var(--mut); border-radius: 11px;
-      padding: 8px 10px; display: flex; flex-direction: column; align-items: center;
-      gap: 3px; font-size: 11.5px; font-weight: 700;
+      padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; font-size: 11px; font-weight: 700;
     }
-    .nav-tab.active { background: var(--emt); color: var(--emd); }
+    .nav-tab.active { background: var(--pri-t); color: var(--pri-d); }
 
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.84); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-overlay.open { display: flex; }
@@ -107,7 +143,7 @@
     .modal-inner img { width: 100%; border-radius: 12px; display: block; }
     .modal-close {
       position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
-      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
+      border-radius: 50%; background: var(--nav1); color: var(--w); border: 2px solid var(--w);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
   </style>
@@ -117,19 +153,19 @@
     <header class="top-header">
       <div class="brand-left">
         <div class="logo-box" onclick="BDR.openLogoModal()" title="View Logo">
-          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+          <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Logo" />
         </div>
-        <div>
+        <div style="min-width:0;">
           <div class="brand-title">BG Delivery Partner</div>
           <div class="brand-sub" id="hdrSub">Completed Deliveries & Payouts</div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="hdr-btn" onclick="BDR.toggleLang()">HI / EN</button>
-        <button class="hdr-btn danger" onclick="BDR.logout()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span id="logoutTxt">Logout</span>
+        <button class="hdr-btn install" id="installBtn" onclick="BDR.installApp()" title="Install App">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="installTxt">Install</span>
         </button>
+        <button class="hdr-btn" onclick="BDR.toggleLang()">HI / EN</button>
       </div>
     </header>
 
@@ -143,13 +179,16 @@
             <div class="earn-mini-lbl" id="totTripsLbl">Delivered Orders</div>
           </div>
           <div class="earn-mini">
-            <div class="earn-mini-val">Rs. 20</div>
-            <div class="earn-mini-lbl" id="rateLbl">Flat Per Delivery</div>
+            <div class="earn-mini-val" id="rateVal">Rs. 20 + Rs. 15</div>
+            <div class="earn-mini-lbl" id="rateLbl">Base + Night Bonus</div>
           </div>
         </div>
       </section>
 
-      <div class="sec-title" id="histTitle">Past Completed Orders</div>
+      <div class="sec-head">
+        <div class="sec-title" id="histTitle">Past Completed Orders</div>
+        <span class="count-badge" id="histCount">0</span>
+      </div>
       <div id="historyList"></div>
     </main>
 
@@ -160,7 +199,11 @@
       </a>
       <a href="history.html" class="nav-tab active">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span id="navHistory">History & Earnings</span>
+        <span id="navHistory">History</span>
+      </a>
+      <a href="profile.html" class="nav-tab">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="navProfile">Profile</span>
       </a>
     </nav>
   </div>
@@ -171,7 +214,7 @@
       <button class="modal-close" onclick="BDR.closeLogoModal()" aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+      <img src="https://iili.io/Ba5d7jvT.png" alt="Baharagora Market Brand Logo" />
     </div>
   </div>
 
@@ -183,26 +226,43 @@
       }[m]));
     }
 
+    function formatDateText(o) {
+      if (o.date) return o.date;
+      const ms = BDR.getOrderTimeMs(o, true);
+      if (!ms) return "-";
+      return new Date(ms).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    }
+
     function renderHistory() {
       const t = BDR.t.bind(BDR);
+      const base = BDR.getBaseFee();
+      const bonus = BDR.getLateNightBonus();
+
       document.getElementById("hdrSub").textContent = t("Completed Deliveries & Payouts", "पूरी की गई डिलीवरी और कमाई");
-      document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
+      document.getElementById("installTxt").textContent = t("Install", "इंस्टॉल");
       document.getElementById("totEarnLbl").textContent = t("Total Delivery Earnings", "कुल डिलीवरी कमाई");
       document.getElementById("totTripsLbl").textContent = t("Delivered Orders", "डिलीवर किए गए ऑर्डर");
-      document.getElementById("rateLbl").textContent = t("Flat Per Delivery", "प्रति डिलीवरी रेट");
+      document.getElementById("rateVal").textContent = `Rs. ${base} + Rs. ${bonus}`;
+      document.getElementById("rateLbl").textContent = t("Base + Late-Night (10PM-6AM)", "बेस + लेट-नाइट (10PM-6AM)");
       document.getElementById("histTitle").textContent = t("Past Completed Orders", "पिछले पूरे किए गए ऑर्डर");
       document.getElementById("navHome").textContent = t("Live Duty", "लाइव ड्यूटी");
-      document.getElementById("navHistory").textContent = t("History & Earnings", "हिस्ट्री और कमाई");
+      document.getElementById("navHistory").textContent = t("History", "हिस्ट्री");
+      document.getElementById("navProfile").textContent = t("Profile", "प्रोफाइल");
 
       const r = BDR.rider;
       if (!r) return;
 
-      const delivered = BDR.orders.filter(o => o.riderId === r.uid && o.status === "Delivered");
+      const delivered = BDR.orders
+        .filter(o => o.riderId === r.uid && o.status === "Delivered")
+        .sort((a, b) => BDR.getOrderTimeMs(b, true) - BDR.getOrderTimeMs(a, true));
+
+      const computedEarn = delivered.reduce((sum, o) => sum + BDR.getOrderPayoutBreakdown(o).total, 0);
       const totalTrips = typeof r.totalDeliveries === "number" ? Math.max(r.totalDeliveries, delivered.length) : delivered.length;
-      const totalEarn = typeof r.totalEarnings === "number" ? Math.max(r.totalEarnings, delivered.length * 20) : delivered.length * 20;
+      const totalEarn = typeof r.totalEarnings === "number" ? Math.max(r.totalEarnings, computedEarn) : computedEarn;
 
       document.getElementById("totEarnVal").textContent = "Rs. " + totalEarn;
       document.getElementById("totTripsVal").textContent = totalTrips;
+      document.getElementById("histCount").textContent = delivered.length;
 
       const listEl = document.getElementById("historyList");
       if (!delivered.length) {
@@ -210,17 +270,31 @@
         return;
       }
 
-      listEl.innerHTML = delivered.map(o => `
-        <div class="hist-card">
-          <div class="hist-top">
-            <span class="hist-id">${esc(o.id)}</span>
-            <span class="hist-payout">+ Rs. 20 Earned</span>
+      listEl.innerHTML = delivered.map(o => {
+        const pay = BDR.getOrderPayoutBreakdown(o);
+        const pInfo = BDR.getPaymentInfo(o);
+        const payTagText = pInfo.mode === "paid"
+          ? t("Online Paid (COD Rs. 0)", "ऑनलाइन पेड (COD Rs. 0)")
+          : (pInfo.mode === "partial"
+              ? t(`Advance Rs. ${pInfo.advancePaid} + COD Rs. ${pInfo.codToCollect}`, `एडवांस Rs. ${pInfo.advancePaid} + COD Rs. ${pInfo.codToCollect}`)
+              : t(`COD Collected: Rs. ${pInfo.codToCollect}`, `COD वसूला गया: Rs. ${pInfo.codToCollect}`));
+
+        return `
+          <div class="hist-card">
+            <div class="hist-top">
+              <div class="hist-id-wrap">
+                <span class="hist-id">${esc(o.id)}</span>
+                ${pay.isLate ? `<span class="late-tag">${t(`Late-Night +Rs. ${pay.bonus}`, `लेट-नाइट +Rs. ${pay.bonus}`)}</span>` : ""}
+              </div>
+              <span class="hist-payout">+ Rs. ${pay.total}${pay.isLate ? ` (${pay.base}+${pay.bonus})` : ""}</span>
+            </div>
+            <span class="pay-tag ${pInfo.mode}">${esc(payTagText)}</span>
+            <div class="hist-row"><strong>${t("Store:", "दुकान:")}</strong> ${esc(o.pickupStoreName || "Baharagora Store")} (${esc(o.pickupStoreArea || "Baharagora")})</div>
+            <div class="hist-row"><strong>${t("Customer:", "ग्राहक:")}</strong> ${esc(o.customer)} — ${esc(o.address)}</div>
+            <div class="hist-row"><strong>${t("Order Bill:", "ऑर्डर बिल:")}</strong> Rs. ${Number(o.total || 0)} | <strong>${t("Date:", "तारीख:")}</strong> ${esc(formatDateText(o))}</div>
           </div>
-          <div class="hist-row"><strong>${t("Store:", "दुकान:")}</strong> ${esc(o.pickupStoreName || "Baharagora Store")} (${esc(o.pickupStoreArea || "Baharagora")})</div>
-          <div class="hist-row"><strong>${t("Customer:", "ग्राहक:")}</strong> ${esc(o.customer)} - ${esc(o.address)}</div>
-          <div class="hist-row"><strong>${t("Order Bill:", "ऑर्डर बिल:")}</strong> Rs. ${Number(o.total || 0)} | <strong>${t("Date:", "तारीख:")}</strong> ${esc(o.date || new Date(o.ts || Date.now()).toLocaleDateString())}</div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     window.onBdrUpdate = renderHistory;
